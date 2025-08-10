@@ -1,0 +1,188 @@
+/* Minecraft-inspired UI Styles */
+.minecraft-btn {
+    image-rendering: pixelated;
+    position: relative;
+    transition: all 0.1s ease;
+    transform-style: preserve-3d;
+    background-color: #8B8B8B;
+    border: 3px solid #373737;
+    color: white;
+    font-family: 'Courier New', monospace;
+    text-shadow: 2px 2px 0 #373737;
+    box-shadow: 3px 3px 0 #373737;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.minecraft-btn:hover {
+    background-color: #9B9B9B;
+    transform: translateY(-2px);
+}
+
+.minecraft-btn:active {
+    transform: translateY(4px);
+    box-shadow: 1px 1px 0 #373737;
+}
+
+.minecraft-block {
+    image-rendering: pixelated;
+    transition: all 0.3s ease;
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.minecraft-block:hover {
+    transform: translateY(-8px) rotate(5deg);
+    filter: brightness(1.1);
+}
+
+.pixel-font {
+    font-family: 'Courier New', monospace;
+    image-rendering: pixelated;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.health-bar {
+    height: 10px;
+    width: 100%;
+    background: linear-gradient(to right, #ff0000, #ff5a00);
+    border: 2px solid #370000;
+    image-rendering: pixelated;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.health-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+.hunger-bar {
+    height: 10px;
+    width: 100%;
+    background: linear-gradient(to right, #f8b71d, #f8e71d);
+    border: 2px solid #5a3d03;
+    image-rendering: pixelated;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.hunger-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.inventory-slot {
+    border: 3px solid #8B8B8B;
+    background-color: #C6C6C6;
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: inline-block;
+    margin: 2px;
+    box-shadow: inset 0 0 0 2px #E0E0E0;
+}
+
+.inventory-slot::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+}
+
+.inventory-slot.highlighted {
+    background-color: #E0E0E0;
+    box-shadow: 0 0 10px #FFFFA0;
+}
+
+.crafting-table {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAA+UlEQVRYhe2UMQ6CQBBFn8ZqY2NjsLGw8QYewRN4BE/gCbyBJ/AInsATeAKNhcZCY2FhYbGx0FhYmH8hkLDsLrBg4iSTzP7d/5nZ2QUikUgkEolEIpG/ogL0gQkwB5bABlgBG2AJzIAhUPNxXgMTYAscgKvnOAI7YAo0fQo0gTlw9hT2cQYWQN1VoA4sgKunmI8rMAVqNoEaMAUunuIhLsAYqJoERsDZUzSUEzACKiaBIXDyFAzlBAyAsk5gABw9xUI5AX2gpBPoAwdPsVBOQA8o6gS6wN5TLJQT0AEKOoE2sPMUC+UENIG8TqAFbD3FQjkBDSD3BhrAxlMslBPwBb6kD9vQS8RUAAAAAElFTkSuQmCC');
+    image-rendering: pixelated;
+    background-size: cover;
+    width: 160px;
+    height: 160px;
+    position: relative;
+    padding: 20px;
+}
+
+/* Additional Minecraft UI elements */
+.minecraft-chat {
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 2px solid #5A5A5A;
+    color: white;
+    font-family: 'Courier New', monospace;
+    padding: 8px;
+    max-width: 300px;
+}
+
+.minecraft-hotbar {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.minecraft-hotbar-slot {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #5A5A5A;
+    background-color: #8B8B8B;
+    position: relative;
+}
+
+.minecraft-hotbar-slot.selected {
+    border-color: #FFFFA0;
+    background-color: #C6C6C6;
+}
+
+.minecraft-tooltip {
+    position: absolute;
+    background-color: #100010;
+    border: 2px solid #5A5A5A;
+    color: white;
+    padding: 8px;
+    font-family: 'Courier New', monospace;
+    z-index: 100;
+    pointer-events: none;
+    min-width: 120px;
+}
